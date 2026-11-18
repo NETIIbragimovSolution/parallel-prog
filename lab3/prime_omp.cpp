@@ -1,13 +1,11 @@
 #include <omp.h>
 
-#include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <queue>
 #include <string>
-#include <thread>
 #include <vector>
 using namespace std;
 
@@ -44,7 +42,12 @@ int solved[WORKERS];
 Scenario sc;
 double start;
 
-void pause_ms(double ms) { this_thread::sleep_for(chrono::microseconds((long long)(ms * 1000))); }
+// Задержка (имитация работы и шаг опроса) только средствами OpenMP: ждём по omp_get_wtime().
+void pause_ms(double ms) {
+    double until = omp_get_wtime() + ms / 1000.0;
+    while (omp_get_wtime() < until) {
+    }
+}
 
 void log(const string& who, const string& msg) {
     long long t = (long long)((omp_get_wtime() - start) * 1000);
