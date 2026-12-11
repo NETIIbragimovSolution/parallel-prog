@@ -1,0 +1,6 @@
+integration_mpi
+matvec_mpi
+output/
+report/
+screenshots/
+.DS_Store
